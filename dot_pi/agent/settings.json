@@ -1,0 +1,57 @@
+{
+  "lastChangelogVersion": "1.6.0",
+  "theme": "dark",
+  "quietStartup": false,
+  "collapseChangelog": true,
+  "defaultProvider": "opencode-go",
+  "defaultModel": "muse-ember-1.1",
+  "defaultThinkingLevel": "low",
+  "enabledModels": [
+    "opencode/big-pickle",
+    "opencode-go/qwen3.7-plus",
+    "opencode-go/minimax-m3.1-flash",
+    "opencode-go/mimo-v2.6-pro",
+    "opencode-go/minimax-m3",
+    "opencode-go/mimo-v2.6-flash",
+    "opencode-go/kimi-k3",
+    "opencode/grok-4.5",
+    "opencode-go/glm-5.3",
+    "opencode-go/glm-5.3-flash",
+    "opencode-go/deepseek-v4-pro",
+    "opencode-go/deepseek-v4.1-flash",
+    "opencode/nemotron-3.5-lightning-free",
+    "opencode-go/muse-ember-1.1"
+  ],
+  "packages": [
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:pi-background-tasks",
+    "npm:pi-lens",
+    "npm:@juicesharp/rpiv-todo",
+    "npm:@99percentpeople/pi-thinking-fold",
+    "npm:pi-goal-x",
+    "npm:pi-hermes-memory",
+    "npm:pi-starship",
+    "npm:pi-web-access",
+    "npm:@dietrichgebert/ponytail",
+    "npm:@narumitw/pi-btw",
+    "npm:pi-markdown-preview",
+    "npm:pi-copy-on-select",
+    "npm:context-mode"
+  ],
+  "tuiMode": "fullscreen",
+  "hideThinkingBlock": false,
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.7.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
+    "{\"source\":\"npm:@narumitw/pi-btw\",\"scope\":\"user\"}": "0.68.1",
+    "{\"source\":\"npm:pi-copy-on-select\",\"scope\":\"user\"}": "0.5.1",
+    "{\"source\":\"npm:opensec-pi-subagents\",\"scope\":\"user\"}": "0.21.1"
+  },
+  "piBolt": {
+    "packages": [
+      "npm:opensec-pi-subagents"
+    ],
+    "packagesOverlay": true
+  }
+}

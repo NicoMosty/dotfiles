@@ -1,0 +1,134 @@
+# Automatically compile .zshrc if modified or not compiled yet
+if [[ ! -f ~/.zshrc.zwc || ~/.zshrc -nt ~/.zshrc.zwc ]]; then
+  zcompile ~/.zshrc
+fi
+
+# Enable persistent history
+HISTFILE=~/.zsh_history
+HISTSIZE=100000
+SAVEHIST=100000
+setopt HIST_SAVE_NO_DUPS
+setopt INC_APPEND_HISTORY
+
+# Move to directories without cd
+setopt autocd
+
+# Initialize completion
+# autoload -U compinit; compinit
+# autoload -Uz compinit
+# compinit -C
+# Generar cache si no existe
+   # [[ ! -f ~/.zcompdump ]] && compinit -C
+# Luego usar compinit con cache
+# autoload -Uz compinit
+# compinit -C
+
+# Created by newuser for 5.9
+eval "$(starship init zsh)"
+
+# Calling Aliases
+# source ~/.zsh_aliases
+if [ -f ~/.zsh_aliases ]; then
+  source ~/.zsh_aliases
+fi
+
+export EDITOR=nvim
+
+# =================================
+# =         Key BINDING           =
+# =================================
+
+bindkey "^[[1;5C" forward-word
+bindkey "^[[1;5D" backward-word
+bindkey '^[[127;5u' backward-kill-word # Ctrl+Backspace de Kitty
+bindkey '^H' backward-kill-word         # fallback xterm/otros
+
+
+
+# =================================
+# =        EXPORT PARAMS          =
+# =================================
+
+# export NVM_DIR="$HOME/.nvm"
+# [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+# [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+export NVM_DIR="$HOME/.nvm"
+
+lazy_load_nvm() {
+  unalias nvm node npm 2>/dev/null
+  [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
+  [ -s "$NVM_DIR/bash_completion" ] && source "$NVM_DIR/bash_completion"
+}
+
+alias node='lazy_load_nvm && node'
+alias npm='lazy_load_nvm && npm'
+alias nvm='lazy_load_nvm && nvm'
+
+# ========= CUDA =========
+export PATH=/opt/cuda/bin${PATH:+:${PATH}} 
+export LD_LIBRARY_PATH=/opt/cuda/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+
+# Created by `pipx` on 2025-05-26 02:38:37
+export PATH="$PATH:/home/nicomosty/.local/bin"
+
+# source /home/nicomosty/.config/broot/launcher/bash/br
+
+# =================================
+# =           PLUGINS             =
+# =================================
+
+# ZSH-AUTOCOMPLETE
+zstyle ':autocomplete::compinit' arguments -D -C
+source ~/.zsh/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+
+# ZSH-SUGGESTIONS
+source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# ZSH-SYNTAX-HIGHLIGHTING (Must be loaded last)
+source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+
+
+# # Solo se cargan después de que el shell ya está listo
+# autoload -Uz add-zsh-hook
+#
+# add-zsh-hook precmd load_plugins
+#
+# load_plugins() {
+#     source ~/.zsh/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+#     source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# }
+
+# zprof
+
+
+
+# opencode
+export PATH=/home/nicomosty/.opencode/bin:$PATH
+
+export PATH="/home/nicomosty/.bun/bin:$PATH"
+
+source ~/.zsh/zsh-opencode-ai.plugin.zsh
+
+# Pi setup: user npm global bin
+export PATH="$HOME/.npm-global/bin:$PATH"
+
+# PiG: usar por defecto el arbol de configuracion de Pi/pi-bolt (~/.pi).
+# Para una ejecucion aislada con ~/.pig: PIG_USE_PI_DIRS=0 pig
+export PIG_USE_PI_DIRS=1
+
+fpath=(~/.zsh/completions $fpath)
+
+export TYPESAFE_API_KEY="$(cat ~/.API/jev_API)"
+export COMMANDCODE_API_KEY="$(cat ~/.API/commandcode 2>/dev/null)"
+export OPENCODE_ZEN_API_KEY="$(cat ~/.API/opencode-zen 2>/dev/null)"
+
+# Pi/PiG usa config Starship dedicada solo para el footer (misma vista [~] local,
+# sin parchar node_modules: starship-pi.toml ya trae brackets + formato minimo).
+pi() {
+  STARSHIP_CONFIG="$HOME/.config/starship-pi.toml" command pi "$@"
+}
+pig() {
+  STARSHIP_CONFIG="$HOME/.config/starship-pi.toml" command pig "$@"
+}

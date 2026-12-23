@@ -1,0 +1,407 @@
+add_newline = true
+command_timeout = 2000
+
+format="""\
+$sudo$os$username$hostname $directory\
+\
+$fill\
+\
+$terraform\
+$docker_context\
+$nodejs\
+$golang\
+$rust\
+$python\
+$git_status$git_metrics$git_commit$git_branch\
+$line_break\
+$character
+"""
+
+right_format="""
+$cmd_duration $time
+"""
+# ==========================================
+# =                 COLORS                 =
+# ==========================================
+palette = 'ctmachine_dark'
+
+# ------------------------------------------
+[palettes.default]
+color_ok = 'bright-green'
+color_danger = 'bright-red'
+color_caution = 'bright-yellow'
+
+color_os = 'red'
+color_username = 'red'
+color_directory = 'blue'
+color_git = 'purple'
+color_git_added = 'bright-green'
+color_git_deleted = 'bright-red'
+color_env = 'blue'
+color_kubernetes = 'purple'
+color_docker = 'blue'
+color_shell = ''
+color_container = ''
+color_other = ''
+color_time = 'blue'
+color_duration = ''
+
+color_vimcmd_ok = 'green'
+color_vimcmd_replace = 'purple'
+color_vimcmd_visual = 'yellow'
+
+# ------------------------------------------
+[palettes.catppuccin_dark]
+
+color_ok = '#a6e3a1'            # Green (Green)
+color_danger = '#f38ba8'        # Red (Red)
+color_caution = '#f9e2af'       # Yellow (Yellow)
+
+color_os = '#fab387'            # Peach
+color_username = '#cba6f7'      # Mauve
+color_directory = '#f9e2af'     # Yellow
+color_git = '#94e2d5'           # Teal
+color_git_added = '#a6e3a1'     # Green
+color_git_deleted = '#f38ba8'   # Red
+color_env = '#89b4fa'           # Blue
+color_kubernetes = '#cba6f7'    # Mauve
+color_docker = '#89b4fa'        # Blue
+color_shell = '#6c7086'         # Overlay1
+color_container = '#eba0ac'     # Flamingo
+color_other = '#cdd6f4'         # Text
+color_time = '#bac2de'          # Subtext0
+color_duration = '#bac2de'      # Subtext0
+
+color_vimcmd_ok = '#a6e3a1'         # Green
+color_vimcmd_replace = '#f38ba8'    # Red
+color_vimcmd_visual = '#f9e2af'     # Yellow
+
+# ------------------------------------------
+[palettes.ctmachine_dark]
+
+color_ok = '#7fe9a1'            # Neon mint green
+color_danger = '#ff6b6b'        # Vivid red-pink
+color_caution = '#ffb86c'       # Warm orange, high visibility
+
+color_os = '#ff79c6'            # Electric pink-purple
+color_username = '#bd93f9'      # Cool lavender
+color_directory = '#8be9fd'     # Aqua cyan
+color_git = '#50fa7b'           # Fluorescent green
+color_git_added = '#7fe9a1'     # Match OK
+color_git_deleted = '#ff6b6b'   # Match danger
+color_env = '#6272a4'           # Steel blue-gray
+color_kubernetes = '#ff79c6'    # Consistent electric pink
+color_docker = '#8be9fd'        # Same aqua as directory
+color_shell = '#44475a'         # Deep space gray
+color_container = '#ff5555'     # Aggressive red
+color_other = '#f8f8f2'         # Near-white
+color_time = '#f1fa8c'          # Bright lemon
+color_duration = '#f1fa8c'      # Same as time
+
+color_vimcmd_ok = '#50fa7b'         # Match Git green
+color_vimcmd_replace = '#ff79c6'    # Match electric pink
+color_vimcmd_visual = '#f1fa8c'     # Eye-catching yellow
+
+# ------------------------------------------
+[palettes.gruvbox_dark]
+
+color_ok = '#b8bb26'
+color_danger = '#fb4934'
+color_caution = '#d79921'
+
+color_os = '#d65d0e'
+color_username = '#d65d0e'
+color_directory = '#d79921'
+color_git = '#689d6a'
+color_git_added = '#b8bb26'
+color_git_deleted = '#fb4934'
+color_env = '#458588'
+color_kubernetes = '#b16286'
+color_docker = '#458588'
+color_shell = '#a89984'
+color_container = '#cc241d'
+color_other = '#d5c4a1'
+color_time = '#fbf1c7'
+color_duration = '#fbf1c7'
+
+color_vimcmd_ok = '#8ec07c'
+color_vimcmd_replace = '#b16286'
+color_vimcmd_visual = '#d79921'
+
+# ------------------------------------------
+[palettes.gruvbox_dark_enhanced]
+
+color_ok = '#a9b665'            # Softer green for OK
+color_danger = '#ea6962'        # Deep red for danger
+color_caution = '#d8a657'       # Golden brown caution
+color_os = '#e78a4e'            # Brighter orange for OS indicator
+color_username = '#e78a4e'      # Same tone for consistency
+color_directory = '#c9a36d'     # Muted gold for directories
+color_git = '#7daea3'           # Calmer greenish blue for Git
+color_git_added = '#a9b665'     # Same as OK for added
+color_git_deleted = '#ea6962'   # Same as danger for deleted
+color_env = '#83a598'           # Softer blue for env
+color_kubernetes = '#d3869b'    # Soft magenta
+color_docker = '#83a598'        # Same as env for docker
+color_shell = '#928374'         # Muted gray-brown
+color_container = '#cc241d'     # Kept strong red for container
+color_other = '#d5c4a1'         # Subtle beige
+color_time = '#ebdbb2'          # Lightest for contrast
+color_duration = '#ebdbb2'      # Match time
+
+color_vimcmd_ok = '#89b482'         # Calm green for normal mode
+color_vimcmd_replace = '#d3869b'    # Consistent with kubernetes
+color_vimcmd_visual = '#fabd2f'     # Brighter for visual mode
+
+# ------------------------------------------
+[palettes.gruvbox_light]
+
+color_ok = '#79740e'
+color_danger = '#9d0006'
+color_caution = '#d79921'
+
+color_os = '#d65d0e'
+color_username = '#d65d0e'
+color_directory = '#d79921'
+color_git = '#689d6a'
+color_git_added = '#79740e'
+color_git_deleted = '#9d0006'
+color_env = '#458588'
+color_kubernetes = '#b16286'
+color_docker = '#458588'
+color_shell = '#7c6f64'
+color_container = '#cc241d'
+color_other = '#504945'
+color_time = '#282828'
+color_duration = '#282828'
+
+color_vimcmd_ok = '#689d6a'
+color_vimcmd_replace = '#b16286'
+color_vimcmd_visual = '#d79921'
+
+# ==========================================
+# =                GENERAL                 =
+# ==========================================
+
+[sudo]
+format = "[$symbol]($style)"
+style = "bold bright-purple"
+symbol = " ⚡"
+disabled = false
+
+# [localip]
+# ssh_only = true
+# format = '📟 [$publicipv4](bold red) '
+# disabled = false
+
+[time]
+format = "[$time]($style)"
+style = "fg:color_time"
+time_format = "%a, %I:%M %p"
+disabled = false
+
+[fill]
+symbol = ' '
+style = 'bright-black'
+disabled = false
+
+[os]
+format = ' [$symbol]($style) '
+style = "fg:color_os"
+disabled = false
+
+[username]
+style_user = "fg:color_username"
+style_root = "bold fg:color_danger"
+format = "[$user]($style)"
+disabled = false
+show_always = true
+
+[hostname]
+ssh_only = true
+format = '[@$hostname](bold yellow)'
+trim_at = "."
+disabled = false
+
+[character]
+success_symbol = "[ ➤](bold green) "
+error_symbol = "[ ➤](bold red) "
+
+[directory]
+format = '[$path]($style)[$read_only]($read_only_style) '
+style = "fg:color_directory"
+read_only_style = "fg:color_directory"
+repo_root_style = "bold fg:color_directory"
+home_symbol = "~"
+truncation_symbol = '…/'
+truncation_length = 5
+read_only = ' 🔒'
+# use_logical_path = true
+# use_os_path_sep = true
+# truncate_to_repo = true
+
+[cmd_duration]
+min_time = 4
+show_milliseconds = false
+disabled = false
+style = "bold italic red"
+
+# ==========================================
+# =                  GIT                   =
+# ==========================================
+
+[git_branch]
+symbol = ""
+style = "fg:color_git"
+format = '([$symbol $branch]($style))\] '
+only_attached = true
+ignore_branches = []
+truncation_length = 25
+truncation_symbol = "..."
+always_show_remote = false
+disabled = false
+
+[git_commit]
+style = "fg:color_git"
+format = '([($tag)(@$hash)]($style))'
+commit_hash_length = 7
+only_detached = true
+tag_symbol = "󰓼 "
+tag_disabled = false
+disabled = false
+
+[git_status]
+style = "fg:color_git"
+format = '\[([$ahead_behind]($style))([$all_status]($style))'
+stashed = "*${count}"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+up_to_date = ""
+diverged = "⇡${ahead_count}⇣${behind_count}"
+conflicted = "=${count}"
+deleted = "×${count}"
+renamed = "»${count}"
+modified = "!${count}"
+staged = "+${count}"
+untracked = "?${count}"
+ignore_submodules = false
+disabled = false
+
+[git_metrics]
+format = '([([+$added]($added_style))([-$deleted]($deleted_style))](fg:color_git))'
+added_style = "fg:color_git_added"
+deleted_style = "fg:color_git_deleted"
+only_nonzero_diffs = true
+disabled = false
+
+[git_state]
+style = "fg:color_danger"
+format = '([$state($progress_current/$progress_total)]($style bold))'
+rebase = "REBASING"
+merge = "MERGING"
+revert = "REVERTING"
+cherry_pick = "CHERRY-PICKING"
+bisect = "BISECTING"
+am = "AM"
+am_or_rebase = "AM/REBASE"
+disabled = false
+
+# ================================
+
+[os.symbols]
+Alpine = ''
+Amazon = ''
+Android = ''
+Arch = ''
+CentOS = ''
+Debian = ''
+CachyOS = ''
+EndeavourOS = ''
+Fedora = ''
+FreeBSD = ''
+Garuda = ''
+Gentoo = ''
+Linux = ''
+Macos = ''
+Manjaro = ''
+Mariner = ''
+Mint = ''
+NetBSD = ''
+NixOS = ''
+OpenBSD = ''
+OpenCloudOS = ''
+openEuler = ''
+openSUSE = ''
+OracleLinux = '⊂⊃'
+Pop = ''
+Raspbian = ''
+Redhat = ''
+RedHatEnterprise = ''
+Solus = ''
+SUSE = ''
+Ubuntu = ''
+Unknown = ''
+Windows = ''
+
+[nodejs]
+symbol = ""
+style = "fg:color_env"
+format = '( [$symbol( $version)]($style) )'
+
+[c]
+symbol = ""
+style = "fg:color_env"
+format = '( [$symbol( $version)]($style) )'
+
+[rust]
+symbol = "󱘗"
+style = "fg:color_env"
+format = '( [$symbol( $version)]($style) )'
+
+[golang]
+symbol = "󰟓"
+style = "fg:color_env"
+format = '( [$symbol( $version)]($style) )'
+
+[php]
+symbol = ""
+style = "fg:color_env"
+format = '( [$symbol( $version)]($style) )'
+
+[java]
+symbol = ""
+style = "fg:color_env"
+format = '( [$symbol( $version)]($style) )'
+
+[kotlin]
+symbol = ""
+style = "fg:color_env"
+format = '( [$symbol( $version)]($style) )'
+
+[haskell]
+symbol = ""
+style = "fg:color_env"
+format = '( [$symbol( $version)]($style) )'
+
+[python]
+symbol = ""
+style = "fg:color_env"
+format = '( [$symbol( $version)( $virtualenv)]($style) )'
+version_format = '${raw}'
+
+[package]
+disabled = false
+symbol = "󰏗"
+style = "fg:color_env"
+format = '( [$symbol( $version)]($style) )'
+
+[docker_context]
+symbol = ""
+style = "fg:color_docker"
+format = '( [$symbol( $context)]($style) )'
+
+[kubernetes]
+symbol = "󱃾"
+style = "fg:color_kubernetes"
+format = '( [($symbol( $cluster))]($style) )'
+disabled = false

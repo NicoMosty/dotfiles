@@ -1,0 +1,10 @@
+{
+  "app.tools.expand": "ctrl+o",
+  "app.thinking.toggle": "ctrl+t",
+  "tui.altScreen.lineUp": [
+    "alt+up"
+  ],
+  "tui.altScreen.lineDown": [
+    "alt+down"
+  ]
+}

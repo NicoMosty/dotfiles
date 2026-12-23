@@ -1,0 +1,18 @@
+{
+    "terminal.integrated.commandsToSkipShell": [
+        "language-julia.interrupt"
+    ],
+    "julia.symbolCacheDownload": true,
+    "python.venvPath": "/.pyenv",
+    "excalidraw.image": {
+        "exportScale": 1,
+        "exportWithBackground": true,
+        "exportWithDarkMode": false
+    },
+    "editor.overtypeCursorStyle": "line",
+    "workbench.editor.autoLockGroups": {
+        "quarto.visualEditor": true
+    },
+    "jupyter.interactiveWindow.creationMode": "perFile",
+    "jupytextSync.pythonExecutable": "/sbin/python3.13"
+}

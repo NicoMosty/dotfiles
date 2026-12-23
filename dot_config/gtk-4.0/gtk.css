@@ -1,0 +1,28 @@
+/*
+ * GTK 4 Colors
+ * Generated dynamically with Matugen
+ */
+
+@define-color accent_color #9ad774;
+@define-color accent_bg_color #9ad774;
+@define-color accent_fg_color #143800;
+
+@define-color window_bg_color #11140e;
+@define-color window_fg_color #e1e4d8;
+
+@define-color headerbar_bg_color #1d211a;
+@define-color headerbar_fg_color #e1e4d8;
+
+@define-color popover_bg_color #272b24;
+@define-color popover_fg_color #e1e4d8;
+
+@define-color view_bg_color #11140e;
+@define-color view_fg_color #e1e4d8;
+
+@define-color card_bg_color #191d16;
+@define-color card_fg_color #e1e4d8;
+
+@define-color sidebar_bg_color #0c0f09;
+@define-color sidebar_fg_color #c2c9b7;
+@define-color sidebar_border_color #42493b;
+@define-color sidebar_backdrop_color #0c0f09;

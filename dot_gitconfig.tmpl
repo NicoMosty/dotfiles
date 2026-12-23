@@ -1,0 +1,18 @@
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[user]
+	email = npuentesu@unal.edu.co
+	name = NicoMosty
+{{- if eq .chezmoi.hostname "C-AsrockDesktop" }}
+[safe]
+	directory = /opt/hamr
+	directory = /mnt/SeagateNTFS/paper.quarto.thrombo_on_stenosis
+	directory = /mnt/SeagateNTFS/paper.thrombo_on_stenosis
+	directory = /mnt/Seagate/paper.quarto.thrombo_3d_brinkman
+[http]
+	curloptResolve = aur.archlinux.org:443:209.126.35.78
+{{- end }}
