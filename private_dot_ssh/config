@@ -1,0 +1,55 @@
+# Host Javeriana
+#   HostName 10.192.67.14
+#   IdentityFile ~/.ssh/private/javeriana.key
+#   User nicolas-puentes
+#
+# Host Noether
+#   HostName 186.28.225.67
+#   User nicolas_puentes
+#
+# Host LenovoLaptop:Local
+#   HostName 192.168.1.55
+#   IdentityFile ~/.ssh/private/lenovo-cachyos.key
+#   User nicomosty
+#
+# # ===================== LENOVO SERVER ==========================
+# # Host ssh-lenovo.nicomosty.social
+# #   ProxyCommand /usr/bin/cloudflared access ssh --hostname %h
+#
+# Host LenovoServer:Cloudflare
+#     HostName ssh-lenovo.nicomosty.social
+#     # User nicomosty
+#     ProxyCommand /usr/bin/cloudflared access ssh --hostname %h
+#     # IdentityFile ~/.ssh/private/lenovo-server.key
+#
+# Match host ssh-lenovo.nicomosty.social user nicomosty
+#     IdentityFile ~/.ssh/private/nm_LenovoServer.key
+#
+# Match host ssh-lenovo.nicomosty.social user minecraft
+#     IdentityFile ~/.ssh/private/mc_LenovoServer.key
+
+# # ==============================================================
+#
+# Match host C-LenovoServer-2.Local user nicomosty
+#     IdentityFile ~/.ssh/private/nm_LenovoServer.key
+#
+# Match host C-LenovoServer-2.local user minecraft
+#     IdentityFile ~/.ssh/private/mc_LenovoServer.key
+
+# ==============================================================
+
+Host OrangePi:Armbian:Local
+  HostName 192.168.1.64
+  User nicomosty
+
+# ===================== POS PANADERIA ==========================
+
+Host PosPanaderia
+    HostName 100.106.216.3
+    User cajero
+    IdentityFile ~/.ssh/private/cajero_pos-panaderia.key
+
+Host lenovolaptop LenovoLaptop
+  HostName lenovolaptop
+  User nicomosty
+  IdentityFile ~/.ssh/private/lenovolaptop.key
