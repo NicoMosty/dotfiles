@@ -3,6 +3,14 @@
 mode = "dark"
 type = "scheme-tonal-spot"
 
+[config.custom_colors]
+green = { color = "#a6e3a1", blend = true }
+red = { color = "#f38ba8", blend = true }
+
+# Notificaciones: sin template. Las maneja dockyrs-notifyd (ambos equipos),
+# dueño de org.freedesktop.Notifications; el render lo hace el propio dockyrs
+# con ~/.config/dockyrs/config*.json. Ni mako ni swaync se spawnean ya.
+
 [templates.waybar]
 input_path = '/home/nicomosty/.config/matugen/templates/waybar.css'
 output_path = '/home/nicomosty/.config/waybar/colors-matugen.css'
@@ -11,11 +19,6 @@ post_hook = 'killall -USR2 waybar'
 [templates.rofi]
 input_path = '/home/nicomosty/.config/matugen/templates/rofi.rasi'
 output_path = '/home/nicomosty/.config/rofi/themes/colors-matugen.rasi'
-
-[templates.swaync]
-input_path = '/home/nicomosty/.config/matugen/templates/swaync.css'
-output_path = '/home/nicomosty/.config/swaync/style.css'
-post_hook = 'swaync-client -R && swaync-client -rs || true'
 
 [templates.niri]
 input_path = '/home/nicomosty/.config/matugen/templates/niri-layout.kdl'
@@ -45,7 +48,3 @@ output_path = '/home/nicomosty/.config/nvim/lua/config/matugen.lua'
 [templates.btop]
 input_path = '/home/nicomosty/.config/matugen/templates/btop.theme'
 output_path = '/home/nicomosty/.config/btop/themes/matugen.theme'
-
-
-
-

@@ -1,0 +1,36 @@
+// Note that running niri as a session supports xdg-desktop-autostart,
+// which may be more convenient to use.
+// See the binds section below for more spawn examples.
+
+// Notificaciones (ambos equipos): dockyrs-notifyd, dueño de
+// org.freedesktop.Notifications; reenvía al dock por IPC.
+// No spawnear mako/swaync: notifyd no les roba el nombre D-Bus, se niega a correr.
+{{- if eq .chezmoi.hostname "C-AsrockDesktop" }}
+
+// Docky.rs como barra (reemplaza waybar): un supervisor --all-outputs
+// levanta un hijo por salida, con wrapper de relanzamiento.
+spawn-at-startup "sh" "-c" "/home/nicomosty/Projects/Docky.rs/dockyrs-run.sh --all-outputs"
+spawn-at-startup "/home/nicomosty/Projects/Docky.rs/target/release/dockyrs-notifyd"
+spawn-sh-at-startup "systemctl --user start swaybg.service wallpaper-change.path"
+spawn-at-startup "wl-paste --watch cliphist store"
+spawn-at-startup "wl-paste --type image --watch cliphist store"
+spawn-at-startup "blueman-applet"
+spawn-at-startup "/usr/lib/hyprpolkitagent/hyprpolkitagent"
+{{- else if eq .chezmoi.hostname "LenovoLaptop" }}
+
+// Apila eDP-1 debajo del externo según su altura (1080p o ultrawide).
+spawn-sh-at-startup "~/.config/niri/scripts/niri-arrange-outputs.sh"
+spawn-at-startup "/home/nicomosty/Projects/lenovo-control-rust/target/release/lenovo-control-rust" "--restore"
+
+// Docky.rs: un supervisor --all-outputs (hijo por salida) + notifyd.
+spawn-at-startup "/home/nicomosty/Projects/Docky.rs/target/release/dockyrs" "--all-outputs"
+spawn-at-startup "/home/nicomosty/Projects/Docky.rs/target/release/dockyrs-notifyd"
+spawn-sh-at-startup "systemctl --user start swaybg.service wallpaper-change.path"
+spawn-at-startup "niri-float-sticky"
+spawn-at-startup "wl-paste --watch cliphist store"
+spawn-at-startup "wl-paste --type image --watch cliphist store"
+spawn-at-startup "blueman-applet"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+{{- end }}
+
+spawn-at-startup "gnome-keyring-daemon" "--start" "--components=secrets,ssh,pkcs11"
