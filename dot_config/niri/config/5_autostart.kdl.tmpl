@@ -10,7 +10,8 @@
 // Docky.rs como barra (reemplaza waybar): un supervisor --all-outputs
 // levanta un hijo por salida, con wrapper de relanzamiento.
 spawn-at-startup "sh" "-c" "/home/nicomosty/Projects/Docky.rs/dockyrs-run.sh --all-outputs"
-spawn-at-startup "/home/nicomosty/Projects/Docky.rs/target/release/dockyrs-notifyd"
+// Notificaciones solo en DP-1 (Samsung): --profile fija el socket destino.
+spawn-at-startup "/home/nicomosty/Projects/Docky.rs/target/release/dockyrs-notifyd" "--profile" "samsung-electric-company-s34cg50"
 spawn-sh-at-startup "systemctl --user start swaybg.service wallpaper-change.path"
 spawn-at-startup "wl-paste --watch cliphist store"
 spawn-at-startup "wl-paste --type image --watch cliphist store"
